@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #222; margin: 0; perspective: 1000px; color: white; }
+  .board {
+    width: 400px; height: 400px; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+    background: #555; transition: transform 1s; transform-style: preserve-3d;
+  }
+  .board.w { transform: rotateX(45deg) rotateZ(0deg); }
+  .board.b { transform: rotateX(45deg) rotateZ(180deg); }
+  .sq { border: 1px solid #444; display: flex; justify-content: center; align-items: center; font-size: 40px; transform-style: preserve-3d; }
+  .p { transition: transform 1s; }
+  .board.w .p { transform: rotateX(-45deg) rotateZ(0deg) translateZ(10px); }
+  .board.b .p { transform: rotateZ(-180deg) rotateX(-45deg) translateZ(10px); }
+</style>
+</head>
+<body>
+  <div class="board w" id="b" onclick="this.classList.toggle('w'); this.classList.toggle('b');">
+    <div class="sq"><div class="p">♜</div></div>
+    <div class="sq"><div class="p">♞</div></div>
+  </div>
+</body>
+</html>

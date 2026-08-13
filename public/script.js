@@ -31,6 +31,7 @@ socket.on('game_state', (data) => {
 
     renderBoard();
     updateStatus();
+    update3DView();
 });
 
 socket.on('move_made', (data) => {
@@ -40,6 +41,7 @@ socket.on('move_made', (data) => {
         possibleMoves = [];
         renderBoard();
         updateStatus();
+        update3DView();
     }
 });
 
@@ -84,7 +86,32 @@ function updateSettings() {
     const boardTheme = document.getElementById('board-theme').value;
     const pieceStyle = document.getElementById('piece-style').value;
     const board = document.getElementById('chessboard');
-    board.className = `board-theme-${boardTheme} piece-style-${pieceStyle}`;
+
+    // Preserve view classes
+    const viewClass = board.classList.contains('view-b') ? 'view-b' : 'view-w';
+    board.className = `board-theme-${boardTheme} piece-style-${pieceStyle} ${viewClass}`;
+}
+
+function update3DView() {
+    const board = document.getElementById('chessboard');
+
+    // Determine whose perspective to show
+    let viewColor = 'w';
+    if (gameMode === 'local') {
+        // In local play, flip the board to face the player whose turn it is
+        viewColor = game.turn();
+    } else {
+        // In computer or multiplayer, keep it facing the user's color
+        viewColor = myColor === 'b' ? 'b' : 'w';
+    }
+
+    if (viewColor === 'b') {
+        board.classList.remove('view-w');
+        board.classList.add('view-b');
+    } else {
+        board.classList.remove('view-b');
+        board.classList.add('view-w');
+    }
 }
 
 // -----------------------------------------------------
@@ -100,6 +127,7 @@ function initGame(mode) {
     document.getElementById('room-info').textContent = '';
     renderBoard();
     updateStatus();
+    update3DView();
     showMenu('game-container');
 }
 
@@ -112,22 +140,14 @@ function renderBoard() {
     boardDiv.innerHTML = '';
 
     // We render from a1 at bottom-left to h8 at top-right for White
-    // If playing black, we might want to flip the board later
+    // CSS 3D Transforms now handle flipping the board for Black
     const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
     const ranks = ['8', '7', '6', '5', '4', '3', '2', '1'];
 
-    let visualRanks = ranks;
-    let visualFiles = files;
-
-    if (myColor === 'b') {
-        visualRanks = [...ranks].reverse();
-        visualFiles = [...files].reverse();
-    }
-
     for (let r = 0; r < 8; r++) {
         for (let f = 0; f < 8; f++) {
-            const file = visualFiles[f];
-            const rank = visualRanks[r];
+            const file = files[f];
+            const rank = ranks[r];
             const square = file + rank;
 
             const isLight = (f + r) % 2 !== 0; // standard chessboard coloring logic
@@ -217,6 +237,7 @@ function makeMove(move) {
         possibleMoves = [];
         renderBoard();
         updateStatus();
+        update3DView();
 
         // If computer mode, trigger computer move
         if (gameMode === 'computer' && !game.game_over()) {
@@ -289,6 +310,7 @@ if (typeof Worker !== 'undefined') {
                 game.move({ from, to, promotion });
                 renderBoard();
                 updateStatus();
+        update3DView();
             }
         }
     };
