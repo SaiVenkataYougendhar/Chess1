@@ -1,0 +1,175 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #444;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+input, select {
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #666;
+    background-color: #333;
+    color: white;
+}
+
+#main-menu, #computer-menu, #multiplayer-menu, #settings-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #333;
+    padding: 30px;
+    border-radius: 10px;
+    min-width: 300px;
+}
+
+#chessboard {
+    display: grid;
+    grid-template: repeat(8, 60px) / repeat(8, 60px);
+    border: 4px solid #444;
+    margin-top: 10px;
+    user-select: none;
+}
+
+.square {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Default Board Theme (Classic) */
+.board-theme-classic .light { background: #eee; }
+.board-theme-classic .dark { background: #666; }
+
+/* Wood Board Theme */
+.board-theme-wood .light { background: #d2b48c; } /* Tan */
+.board-theme-wood .dark { background: #8b5a2b; } /* SaddleBrown */
+
+/* Blue Board Theme */
+.board-theme-blue .light { background: #e0e0f0; }
+.board-theme-blue .dark { background: #4a70a0; }
+
+
+/* Highlight colors */
+.selected::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    outline: 4px solid rgba(0, 255, 0, 0.7);
+    outline-offset: -4px;
+}
+
+.move::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+}
+
+
+/* Piece Styles */
+.piece {
+    z-index: 10;
+}
+
+/* Classic Style (No special CSS) */
+.piece-style-classic .piece.white { color: #fff; text-shadow: 1px 1px 2px #000; }
+.piece-style-classic .piece.black { color: #000; text-shadow: 1px 1px 2px #fff; }
+
+/* Wood Style */
+.piece-style-wood .piece.white {
+    color: #e6c280;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.8), -1px -1px 1px rgba(255,255,255,0.4);
+}
+.piece-style-wood .piece.black {
+    color: #4a2f1d;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.8), -1px -1px 1px rgba(255,255,255,0.2);
+}
+
+/* Plastic Style */
+.piece-style-plastic .piece.white {
+    color: #fdfdfd;
+    text-shadow: 0 0 1px #ccc;
+}
+.piece-style-plastic .piece.black {
+    color: #111;
+    text-shadow: 0 0 1px #444;
+}
+
+/* Glass Style */
+.piece-style-glass .piece.white {
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 0 10px rgba(255,255,255,0.8), 2px 2px 2px rgba(0,0,0,0.3);
+}
+.piece-style-glass .piece.black {
+    color: rgba(50, 50, 50, 0.7);
+    text-shadow: 0 0 10px rgba(0,0,0,0.8), 2px 2px 2px rgba(255,255,255,0.3);
+}
+
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#status-bar {
+    margin: 10px 0;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+}
+
+#controls {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+}
+
+#multiplayer-status {
+    margin-top: 10px;
+    color: #ff9999;
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load chess.js from CDN for local chess logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1>Chess</h1>
+
+        <div id="main-menu">
+            <button onclick="startLocalGame()">Local 2-Player</button>
+            <button onclick="showComputerMenu()">Play vs Computer</button>
+            <button onclick="showMultiplayerMenu()">Multiplayer</button>
+            <button onclick="showSettings()">Settings</button>
+        </div>
+
+        <div id="computer-menu" style="display: none;">
+            <h2>Select Difficulty</h2>
+            <button onclick="startComputerGame(1)">Beginner</button>
+            <button onclick="startComputerGame(5)">Intermediate</button>
+            <button onclick="startComputerGame(10)">Difficult</button>
+            <button onclick="startComputerGame(20)">Hell</button>
+            <button onclick="showMainMenu()">Back</button>
+        </div>
+
+        <div id="multiplayer-menu" style="display: none;">
+            <h2>Multiplayer</h2>
+            <div>
+                <input type="text" id="room-id" placeholder="Room ID">
+                <input type="password" id="room-pass" placeholder="Password">
+            </div>
+            <button onclick="createRoom()">Create Room</button>
+            <button onclick="joinRoom()">Join Room</button>
+            <button onclick="showMainMenu()">Back</button>
+            <div id="multiplayer-status"></div>
+        </div>
+
+        <div id="settings-menu" style="display: none;">
+            <h2>Settings</h2>
+            <div>
+                <label>Board Theme:</label>
+                <select id="board-theme" onchange="updateSettings()">
+                    <option value="classic">Classic</option>
+                    <option value="wood">Wood</option>
+                    <option value="blue">Blue</option>
+                </select>
+            </div>
+            <div>
+                <label>Piece Style:</label>
+                <select id="piece-style" onchange="updateSettings()">
+                    <option value="classic">Classic</option>
+                    <option value="wood">Wood</option>
+                    <option value="plastic">Plastic</option>
+                    <option value="glass">Glass</option>
+                </select>
+            </div>
+            <button onclick="showMainMenu()">Back</button>
+        </div>
+
+        <div id="game-container" style="display: none;">
+            <div id="status-bar">
+                <span id="status">White to move</span>
+                <span id="room-info" style="margin-left: 20px;"></span>
+            </div>
+            <div id="chessboard" class="board-theme-classic piece-style-classic"></div>
+            <div id="controls">
+                <button onclick="resetGame()" id="reset-btn">Reset Game</button>
+                <button onclick="showMainMenuAndQuit()">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
